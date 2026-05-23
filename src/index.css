@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rose-primary: #C8847A;
+  --rose-dark: #8B5E52;
+  --blush: #F5E6E0;
+  --ivory: #FDF6F3;
+  --gold: #C9A96E;
+  --text-dark: #3D2B27;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--ivory);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--blush); }
+::-webkit-scrollbar-thumb { background: var(--rose-primary); border-radius: 3px; }
+
+/* ===== Selection ===== */
+::selection { background: var(--blush); color: var(--rose-dark); }
+
+/* ===== Logo Font ===== */
+.logo-font { font-family: 'Playfair Display', serif; }
+
+/* ===== Gradient Text ===== */
+.gradient-text {
+  background: linear-gradient(135deg, #C8847A, #C9A96E, #8B5E52);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Button Styles ===== */
+.btn-primary {
+  @apply bg-rose-500 text-white px-6 py-3 rounded-full font-bold text-base transition-all duration-300 hover:bg-rose-600 hover:shadow-lg hover:-translate-y-0.5 active:scale-95;
+}
+
+.btn-outline {
+  @apply border-2 border-rose-500 text-rose-600 px-6 py-3 rounded-full font-bold text-base transition-all duration-300 hover:bg-rose-500 hover:text-white hover:-translate-y-0.5;
+}
+
+.btn-gold {
+  @apply bg-gradient-to-r from-yellow-600 to-yellow-500 text-white px-6 py-3 rounded-full font-bold text-base transition-all duration-300 hover:opacity-90 hover:shadow-lg hover:-translate-y-0.5;
+}
+
+/* ===== Card Styles ===== */
+.card {
+  @apply bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===== Badge ===== */
+.badge {
+  @apply inline-block bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full;
+}
+
+.badge-sale {
+  @apply inline-block bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full;
+}
+
+/* ===== Section Title ===== */
+.section-title {
+  @apply text-3xl md:text-4xl font-black text-rose-900 text-center mb-2;
+}
+
+.section-subtitle {
+  @apply text-base text-rose-400 text-center mb-10 font-light;
+}
+
+/* ===== Divider ===== */
+.divider {
+  @apply flex items-center justify-center gap-3 my-4;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  @apply flex-1 h-px bg-rose-200;
+}
+
+/* ===== Input Style ===== */
+.input-field {
+  @apply w-full border border-rose-200 rounded-xl px-4 py-3 text-right bg-white focus:outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-100 transition-all;
+  font-family: 'Tajawal', sans-serif;
+}
+
+/* ===== Admin Sidebar ===== */
+.admin-nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-rose-700 hover:bg-rose-50 hover:text-rose-900 transition-all cursor-pointer font-medium;
+}
+
+.admin-nav-item.active {
+  @apply bg-rose-500 text-white hover:bg-rose-600;
+}
+
+/* ===== Floral Pattern ===== */
+.floral-bg {
+  background-color: var(--ivory);
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(200, 132, 122, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(201, 169, 110, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(245, 230, 224, 0.5) 0%, transparent 80%);
+}
+
+/* ===== Loading Spinner ===== */
+.spinner {
+  @apply w-8 h-8 border-4 border-rose-200 border-t-rose-500 rounded-full animate-spin;
+}
+
+/* ===== WhatsApp Float ===== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 1000;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ===== Toast Custom ===== */
+.custom-toast {
+  font-family: 'Tajawal', sans-serif !important;
+  direction: rtl !important;
+}
+
+/* ===== Hero Gradient ===== */
+.hero-gradient {
+  background: linear-gradient(135deg, #FDF6F3 0%, #F9EAE3 30%, #F2D0C3 60%, #E8B0A0 100%);
+}
+
+/* ===== Product Image Overlay ===== */
+.product-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-300;
+}
+
+.group:hover .product-overlay {
+  @apply opacity-100;
+}
+
+/* ===== Animate on scroll ===== */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Price Display ===== */
+.price-tag {
+  @apply text-rose-600 font-black text-xl;
+}
+
+.price-old {
+  @apply text-gray-400 line-through text-sm font-normal;
+}
+
+/* ===== Category Pills ===== */
+.category-pill {
+  @apply px-5 py-2 rounded-full border-2 border-rose-200 text-rose-600 font-bold text-sm cursor-pointer transition-all hover:bg-rose-500 hover:border-rose-500 hover:text-white;
+}
+
+.category-pill.active {
+  @apply bg-rose-500 border-rose-500 text-white;
+}
+
+/* ===== Stats Card ===== */
+.stats-card {
+  @apply bg-white rounded-2xl p-6 shadow-md border border-rose-50;
+}
+
+/* ===== Table ===== */
+.admin-table {
+  @apply w-full border-collapse;
+}
+
+.admin-table th {
+  @apply bg-rose-50 text-rose-800 font-bold text-sm px-4 py-3 text-right border-b border-rose-100;
+}
+
+.admin-table td {
+  @apply px-4 py-3 text-right border-b border-gray-50 text-sm text-gray-700;
+}
+
+.admin-table tr:hover td {
+  @apply bg-rose-50/30;
+}
+
+/* ===== Status Badges ===== */
+.status-pending { @apply bg-yellow-100 text-yellow-700 text-xs px-3 py-1 rounded-full font-bold; }
+.status-confirmed { @apply bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full font-bold; }
+.status-delivered { @apply bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full font-bold; }
+.status-cancelled { @apply bg-red-100 text-red-700 text-xs px-3 py-1 rounded-full font-bold; }
+
+/* ===== Mobile Menu ===== */
+.mobile-menu {
+  @apply fixed inset-0 bg-white z-50 flex flex-col p-6 gap-4;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* ===== Cart Drawer ===== */
+.cart-drawer {
+  @apply fixed top-0 left-0 h-full w-80 bg-white shadow-2xl z-50 flex flex-col;
+  animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
